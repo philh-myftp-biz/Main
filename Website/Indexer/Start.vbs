@@ -2,8 +2,9 @@
 ' Create a new Shell Object
 Set Shell = WScript.CreateObject("WScript.Shell")
 
-' CD to the script directory
-Shell.CurrentDirectory = "E:\Website\"
+Set fso = CreateObject("Scripting.FileSystemObject")
+Shell.CurrentDirectory = fso.GetParentFolderName(WScript.ScriptFullName)
 
 ' Run the command
-Shell.run "python -m Indexer", 0, 0
+Shell.run "Run.bat", 0, 0
+

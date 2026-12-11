@@ -1,0 +1,2 @@
+philh_myftp_biz==2026.09.27
+pillow==13.0.0
