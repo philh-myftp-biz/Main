@@ -4,6 +4,7 @@ System Volume Information
 
 **/__pycache__
 **/__lock__.ig
+**/.venv/
 /_**
 
 /found.0**/
