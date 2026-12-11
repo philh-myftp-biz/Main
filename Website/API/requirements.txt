@@ -1,0 +1,4 @@
+fastapi[standard] @ git+https://github.com/MineFartS/fastapi@62c3639
+aiofiles==25.1.0
+yt-dlp==2026.12.6
+philh_myftp_biz==2026.09.27

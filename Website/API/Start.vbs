@@ -2,7 +2,9 @@
 ' Create a new Shell Object
 Set Shell = WScript.CreateObject("WScript.Shell")
 
-Shell.CurrentDirectory = "E:\Website"
+Set fso = CreateObject("Scripting.FileSystemObject")
+Shell.CurrentDirectory = fso.GetParentFolderName(WScript.ScriptFullName)
 
 ' Run the command
-Shell.run "python -m API", 0, 0
+Shell.run "Run.bat", 0, 0
+
