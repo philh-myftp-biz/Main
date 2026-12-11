@@ -3,9 +3,10 @@
 Set Shell = WScript.CreateObject("WScript.Shell")
 
 ' CD to the script directory
-Shell.CurrentDirectory = "E:/Plex/"
+Set fso = CreateObject("Scripting.FileSystemObject")
+Shell.CurrentDirectory = fso.GetParentFolderName(WScript.ScriptFullName)
 
-CMD = "python -m Torrenting"
+CMD = "Run.bat"
 
 ' Append all arguments to the command string
 For i = 0 To WScript.Arguments.Count - 1
