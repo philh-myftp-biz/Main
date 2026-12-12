@@ -16,12 +16,6 @@
 	branch = embed
     ignore = dirty
 
-[submodule "AI/.venv"]
-	path = AI/.venv
-	url = https://github.com/MineFartS/Python-Embed
-	branch = 3.12.10
-    ignore = dirty
-
 [submodule "Minecraft/Worlds"]
 	path = Minecraft/Worlds
 	url = https://github.com/philh-myftp-biz/Minecraft-Worlds

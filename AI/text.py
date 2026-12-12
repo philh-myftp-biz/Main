@@ -1,7 +1,5 @@
-from philh_myftp_biz.terminal import set_package, Args
-set_package('E:/AI/')
-
 from philh_myftp_biz.modules import Service
+from philh_myftp_biz.terminal import Args
 from philh_myftp_biz.terminal import Log
 from ollama import Client, ChatResponse
 from typing import Iterator

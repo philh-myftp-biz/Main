@@ -1,8 +1,6 @@
-from philh_myftp_biz.terminal import set_package, Args
-set_package('E:/AI/')
-
 from philh_myftp_biz.num import nearest_multiple
 from diffusers import StableDiffusionPipeline
+from philh_myftp_biz.terminal import Args
 from philh_myftp_biz.file import temp
 from philh_myftp_biz.pc import Path
 from . import messages
