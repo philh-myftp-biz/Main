@@ -41,6 +41,9 @@ Users/FTP/IIS/schema
 # HTTPS Certificate
 /Plex/cert.pfx
 
+# Virtual Environment
+/Plex/Torrenting/.venv/
+
 #==============================================================
 # Website
 
@@ -59,6 +62,10 @@ Users/FTP/IIS/schema
 /Website/Root/**/*.exe
 /Website/Root/**/*.psd
 
+# Virtual Environment
+/Website/Indexer/.venv/
+/Website/API/.venv/
+
 #==============================================================
 # AI
 
@@ -67,6 +74,9 @@ Users/FTP/IIS/schema
 
 # Stable Diffusion Data
 /AI/StableDiffusion/Data
+
+# Virtual Environment
+/AI/.venv/
 
 #==============================================================
 # Virtual Machines
