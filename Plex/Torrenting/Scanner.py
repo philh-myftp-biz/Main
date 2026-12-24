@@ -4,20 +4,18 @@ from philh_myftp_biz.text import contains
 from philh_myftp_biz.terminal import Log
 from philh_myftp_biz.pc import Path
 from typing import Generator, Type
-from random import shuffle
 from . import Media
 
 def children[T](dir, clazz:Type[T]):
 
     path = Path(f'E:/Plex/Media/{dir}/')
 
-    dirs = list(filter(
+    dirs = filter(
         lambda p: \
             contains.any(p.name, Args['filter']) and \
             contains.all(p.name, list("()")),
         path.children
-    ))
-    shuffle(dirs)
+    )
 
     for path in dirs:
 
