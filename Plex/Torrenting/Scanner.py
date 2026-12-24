@@ -12,27 +12,25 @@ def children[T](dir, clazz:Type[T]):
     path = Path(f'E:/Plex/Media/{dir}/')
 
     dirs = list(filter(
-        lambda p: contains.any(p.name, Args['filter']), 
+        lambda p: \
+            contains.any(p.name, Args['filter']) and \
+            contains.all(p.name, list("()")),
         path.children
     ))
     shuffle(dirs)
 
     for path in dirs:
-        try:
 
-            item = clazz(
-                title = path.name.split(' (')[0],
-                year = int(path.name.split('(')[1].split(')')[0])
-            )
+        item = clazz(
+            title = path.name.split(' (')[0],
+            year = int(path.name.split('(')[1].split(')')[0])
+        )
 
-            if path.is_file:
-                item.finish = path.delete
+        if path.is_file:
+            item.finish = path.delete
 
-            if not item.exists:
-                yield item
-
-        except IndexError:
-            Log.WARN(exc_info=True)
+        if not item.exists:
+            yield item
 
 def notexists[T](items:list[T]) -> 'filter[T]':
     return filter(lambda e: not e.exists, items)
