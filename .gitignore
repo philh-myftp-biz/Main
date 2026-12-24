@@ -32,6 +32,9 @@ Users/FTP/IIS/schema
 !/Plex/Media/Shows/*/.plexmatch
 !/Plex/Media/purge.py
 
+!/Plex/Media/Movies/
+!/Plex/Media/Movies/.gitkeep
+
 # PMS Files
 /Plex/Plex Media Server/
 
