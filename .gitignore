@@ -69,4 +69,9 @@ Users/FTP/IIS/schema
 /AI/StableDiffusion/Data
 
 #==============================================================
+# Virtual Machines
+
+/Virtual Machines/**/*.vhdx
+
+#==============================================================
 
