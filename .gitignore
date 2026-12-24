@@ -84,4 +84,14 @@ Users/FTP/IIS/schema
 /Virtual Machines/**/*.vhdx
 
 #==============================================================
+# Virtual Machines
+
+/Virtual Machines/**/*.vhdx
+/Virtual Machines/**/*.vmcs
+/Virtual Machines/**/*.vmgs
+/Virtual Machines/**/*.vmrs
+/Virtual Machines/**/*.VMRS
+/Virtual Machines/**/*.vmcx
+
+#==============================================================
 
