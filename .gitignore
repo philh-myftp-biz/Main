@@ -38,6 +38,7 @@ Users/FTP/IIS/schema
 !/Plex/Media/purge.py
 
 !/Plex/Media/Movies/
+/Plex/Media/Movies/*
 !/Plex/Media/Movies/.gitkeep
 
 # PMS Files
