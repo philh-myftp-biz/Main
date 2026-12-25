@@ -27,18 +27,14 @@ def children[T](dir, clazz:Type[T]):
         if path.is_file:
             item.finish = path.delete
 
-        if not item.exists:
-            yield item
-
-def notexists[T](items:list[T]) -> 'filter[T]':
-    return filter(lambda e: not e.exists, items)
+        yield item
 
 Movies: Generator[Media.Movie, None, None] = children('Movies', Media.Movie)
 
 def Shows() -> Generator[Media.Episode, None, None]:
     for show in children('Shows', Media.Show):
-        for season in notexists(show.seasons):
-            yield from notexists(season.episodes)
+        for season in show.seasons:
+            yield from season.episodes
 
 Missing = chain(Movies, Shows())
 

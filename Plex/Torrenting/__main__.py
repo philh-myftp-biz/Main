@@ -17,6 +17,9 @@ while len(queue) < Args['limit']:
     
     try:
         d = next(Missing)
+        if d.exists:
+            Log.VERB(f'File Exists: {d=}')
+            continue
         d.start()
         if d.file:
             queue += [d]
