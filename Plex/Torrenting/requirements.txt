@@ -1,1 +1,2 @@
 philh_myftp_biz==2026.12.25
+funcy==2.1

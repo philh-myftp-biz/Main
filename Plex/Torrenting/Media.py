@@ -1,12 +1,13 @@
 from philh_myftp_biz.web.torrent import Torrent, TorrentFile, thePirateBay
+from philh_myftp_biz.functools import cached_property, fallback
 from philh_myftp_biz.web.torrent import qBitTorrent as qbit
 from philh_myftp_biz.web.torrent.models import EpisodeData
-from philh_myftp_biz.functools import cached_property
+from typing import Callable, Iterable, Generator
 from philh_myftp_biz.text import contains
 from philh_myftp_biz.terminal import Args
-from typing import Callable, Iterable
 from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
+from funcy import collecting
 from functools import cache
 from sys import maxsize
 
@@ -131,21 +132,24 @@ class Movie(MediaItem):
 
 class Show(MediaItem):
 
-    dir = Path('E:/Plex/Media/Shows/')
-
     def __init__(self, path: Path):
         super().__init__(path)
         if not self: return
 
-        self.dir = Show.dir.child(f"/{self.Title} ({self.Year})/")
+        self.dir = Path(f"E:/Plex/Media/Shows/{self.Title} ({self.Year})/")
         """../Media/Shows/{Title} ({Year})/"""
 
-        self.omdb = Omdb.show(self.Title, self.Year)
-
-        try:
-            self.seasons = [Season(self, *i) for i in self.omdb.Seasons.items()]
-        except IndexError:
-            self.seasons = []
+    @cached_property
+    @fallback((IndexError), [])
+    @collecting
+    def seasons(self) -> Generator['Season', None, None]:
+        for k, v in Omdb.show(self.Title, self.Year).Seasons.items():
+            yield Season(
+                show = self,
+                num = int(k),
+                _episode_data = v.values(),
+                dir = self.dir.child(f"/Season {int(k):02d}/"),
+            )
 
     @property
     def exists(self) -> bool:
@@ -157,18 +161,13 @@ class Show(MediaItem):
 
 class Season(MediaItem):
 
-    def __init__(self,
-        show: 'Show',
-        season: str,
-        episodes: dict[str, EpisodeData]
-    ) -> None:
+    show: Show
+    num: int
+    _episode_data: Iterable['EpisodeData']
+
+    def __init__(self, **kwargs):
+        self.__dict__ |= kwargs
         
-        self.show: Show = show
-        self.num = int(season)
-
-        self.dir = show.dir.child(f"/Season {self.num:02d}/")
-        """E:/Plex/Media/Shows/{Show}/Season {Season}/"""
-
         self.dir.mkdir()
 
         self.queries = [
@@ -180,8 +179,6 @@ class Season(MediaItem):
             f'{self.show.Title} {self.num}',
         ]
 
-        self.episodes = [Episode(self, i[1]) for i in episodes.items()]
-
         self.weights = Weights(
             TITLE = [self.show.Title],
             SEASON = self.num,
@@ -189,37 +186,44 @@ class Season(MediaItem):
             YEAR = self.show.Year,
         )
 
+    @cached_property
+    @collecting
+    def episodes(self) -> Generator['Episode', None, None]:
+        for e in self._episode_data:
+            yield Episode(
+                show = self.show,
+                season = self,
+                Title = e.Title,
+                num = e.Number,
+                dir = self.dir,
+            ) 
+
     @property
     def exists(self) -> bool:
         return all(e.exists for e in self.episodes)
     
 class Episode(MediaItem):
 
-    def __init__(self,
-        season: 'Season',
-        episode: EpisodeData
-    ) -> None:
+    show: Show
+    season: Season
+    Title: str
+    num: int
+
+    def __init__(self, **kwargs):
+        self.__dict__ |= kwargs
         
-        self.show: Show = season.show
-        self.season: Season = season
-        self.Title: str = episode.Title
-        self.num = episode.Number
-
-        self.dir = season.dir
-        """E:/Plex/Media/Shows/{Show}/Season {Season}/"""
-
         self.queries = [
             self.show.Title,
-            f'{self.show.Title} s{season.num:02d}e{self.num:02d}',
-            f'{self.show.Title} {season.num:02d}x{self.num:02d}',
-            f'{self.show.Title} {season.num}{self.num:02d}',
-            f'{self.show.Title} {season.num} {self.num:02d}'
+            f'{self.show.Title} s{self.season.num:02d}e{self.num:02d}',
+            f'{self.show.Title} {self.season.num:02d}x{self.num:02d}',
+            f'{self.show.Title} {self.season.num}{self.num:02d}',
+            f'{self.show.Title} {self.season.num} {self.num:02d}'
         ]
 
         self.weights = Weights(
             TITLE = [self.show.Title, self.Title, None],
             YEAR = self.show.Year,
-            SEASON = season.num,
+            SEASON = self.season.num,
             EPISODE = self.num,
         )
 
