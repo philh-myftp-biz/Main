@@ -5,6 +5,7 @@ from philh_myftp_biz.web.torrent.models import EpisodeData
 from typing import Callable, Iterable, Generator
 from philh_myftp_biz.text import contains
 from philh_myftp_biz.terminal import Args
+from philh_myftp_biz.json import List
 from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
 from funcy import collecting
@@ -18,11 +19,11 @@ except ImportError:
 
 #================================================
 
-overrides = [
+overrides = List(
     Torrent(name=name, url=url, seeders=maxsize)
     for name, url in
     Path('E:/Plex/Torrenting/Overrides.json').JSON.Dict.items()
-]
+)
 
 #================================================
 
@@ -69,36 +70,30 @@ class MediaItem:
     @cache
     def start(self, i:int=0) -> None:
         
-        torrents: list[Torrent]
+        torrents: List[Torrent]
         match i:
-            case 0: torrents = overrides
-            case 1: torrents = qbit.queue.read()
-            case 2: torrents = thePirateBay.search(*self.queries)
+            case 0: torrents = overrides.copy()
+            case 1: torrents = qbit.queue
+            case 2: torrents = List(thePirateBay.search(*self.queries))
             case 3: return
 
-        torrents = sorted(
-            filter(self.weights, torrents),
-            key = lambda m: -m.seeders
-        )
+        torrents.filter(self.weights)
+        torrents.sort(lambda m: -m.seeders)
 
-        while torrents and (self.file is None):
+        for self.torrent in torrents:
 
-            self.torrent = torrents.pop(0)
             self.torrent.start(stop_files=True)
 
-            self.file = max(
-                filter(
-                    lambda f: self.weights(f) and f.path.type=='video',
-                    self.torrent.files
-                ),
-                key = lambda f: f.size,
-                default = None,
-            )
+            files: List[TorrentFile] = List(self.torrent.files)
+            files.filter(self.weights)
+            files.filter(lambda f: f.path.type=='video')
 
-        if self.file:
-            self.file.start()
-        else:
-            MediaItem.start(self, i=i+1)
+            self.file = files.max(lambda f: f.size)
+            if self.file:
+                self.file.start()
+                return
+        
+        MediaItem.start(self, i=i+1)
 
 class Movie(MediaItem):
 
