@@ -234,6 +234,6 @@ class Episode(MediaItem):
     def paths(self) -> tuple[Path, Path]:
         return (
             self.file.path,
-            self.dir.child(f'/Season {self.season:02d} Episode {self.num:02d}.{self.file.path.ext}')
+            self.dir.child(f'/Season {self.season.num:02d} Episode {self.num:02d}.{self.file.path.ext}')
         )
     
