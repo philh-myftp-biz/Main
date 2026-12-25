@@ -1,8 +1,7 @@
 from philh_myftp_biz.modules import Service
-from philh_myftp_biz.functools import remport
 from philh_myftp_biz.pc import Path
 from fastapi import APIRouter
-from typing import Literal, TYPE_CHECKING
+from typing import Literal
 
 # Declare FastAPI router
 router = APIRouter(
@@ -15,12 +14,6 @@ Torrenting = Service('E:/Plex/Torrenting/')
 
 movies = Path('E:/Plex/Media/Movies/')
 shows = Path('E:/Plex/Media/Shows/')
-
-#===========================
-
-if TYPE_CHECKING:
-    from Torrenting import Media as _Media
-Media: '_Media' = remport(Torrenting.child('Media.py'))
 
 #===========================
 
@@ -39,11 +32,7 @@ async def read_item(
         dir = shows.child(f'/{name}/')
 
         if dir.exists:
-            s = Media.Show(Title, Year)
-            p = sum(1 for e in s.episodes if e.exists) / len(s.episodes)
-
-            mess = f'Show is {p:.1%} downloaded'
-
+            mess = 'Show already exists'
         else:
             dir.mkdir()
             mess = 'Show has been added to the download queue'
