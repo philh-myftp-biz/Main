@@ -38,7 +38,6 @@ Movies: Generator[Media.Movie, None, None] = children('Movies', Media.Movie)
 def Shows() -> Generator[Media.Episode, None, None]:
     for show in children('Shows', Media.Show):
         for season in notexists(show.seasons):
-            season.start()
             yield from notexists(season.episodes)
 
 Missing = chain(Movies, Shows())

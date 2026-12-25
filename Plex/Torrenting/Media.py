@@ -5,6 +5,7 @@ from philh_myftp_biz.functools import cached_property
 from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
 from typing import Callable
+from functools import cache
 from sys import maxsize
 
 try:
@@ -49,6 +50,7 @@ class MediaItem:
             (self.weights(p) and p.size>0) for p in self.dir.children
         )
 
+    @cache
     def start(self, i:int=0) -> None:
         
         torrents: list[Torrent]
@@ -110,7 +112,6 @@ class Movie(MediaItem):
             self.file.path, 
             self.dir.child(f"{self.Title} ({self.Year}).{self.file.path.ext}")
         )
-    
 
 class Show:
 
@@ -216,6 +217,7 @@ class Episode(MediaItem):
 
     def start(self) -> None:
         self.torrent = self.season.torrent
+        self.season.start()
         super().start()
 
     @cached_property
