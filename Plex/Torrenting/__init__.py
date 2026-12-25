@@ -3,6 +3,7 @@ from philh_myftp_biz.terminal import Args, Log
 from philh_myftp_biz.web.driver import Driver
 from philh_myftp_biz.modules import Module
 from json.decoder import JSONDecodeError
+from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
 from os import getpid
 
@@ -64,5 +65,9 @@ driver = Driver(
 PIDstore += f'firefox-{driver.pid}',
 
 thePirateBay.driver = driver
+
+#==============================================
+
+Omdb._first_season = 1
 
 #==============================================

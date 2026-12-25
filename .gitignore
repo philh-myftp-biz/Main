@@ -25,11 +25,16 @@ Users/FTP/IIS/schema
 
 # Media Files
 /Plex/Media/*
+
 !/Plex/Media/Shows/
 /Plex/Media/Shows/*
+
 !/Plex/Media/Shows/*/
 /Plex/Media/Shows/*/*
+
 !/Plex/Media/Shows/*/.plexmatch
+!/Plex/Media/Shows/*/Season 00
+
 !/Plex/Media/purge.py
 
 !/Plex/Media/Movies/

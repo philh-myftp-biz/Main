@@ -29,3 +29,7 @@ Website/**/*.gif filter=lfs diff=lfs merge=lfs -text
 Website/**/*.ttf filter=lfs diff=lfs merge=lfs -text
 
 #==============================================================
+# Plex
+
+Plex/Media/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+
