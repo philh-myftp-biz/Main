@@ -52,6 +52,7 @@ function getItem(Type, Title, Year) {
     Title = Title
         .replace('&', 'and')
         .replace(':', '')
+        .replace('?', '')
 
     // Call the API
     let call = API.call(
