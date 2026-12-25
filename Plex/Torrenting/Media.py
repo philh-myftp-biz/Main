@@ -68,7 +68,7 @@ class MediaItem:
         )
 
     @cache
-    def start(self, i:int=0) -> None:
+    def start(self, filew: Weights, i:int=0) -> None:
         
         torrents: List[Torrent]
         match i:
@@ -85,7 +85,7 @@ class MediaItem:
             self.torrent.start(stop_files=True)
 
             files: List[TorrentFile] = List(self.torrent.files)
-            files.filter(self.weights)
+            files.filter(filew)
             files.filter(lambda f: f.path.type=='video')
 
             self.file = files.max(lambda f: f.size)
@@ -93,7 +93,7 @@ class MediaItem:
                 self.file.start()
                 return
         
-        MediaItem.start(self, i=i+1)
+        MediaItem.start(self, filew, i=i+1)
 
 class Movie(MediaItem):
 
@@ -121,6 +121,9 @@ class Movie(MediaItem):
             self.file.path, 
             self.dir.child(f"{self.Title} ({self.Year}).{self.file.path.ext}")
         )
+
+    def start(self):
+        super().start(self.weights)
 
     def __iter__(self):
         yield self
@@ -223,9 +226,9 @@ class Episode(MediaItem):
         )
 
     def start(self) -> None:
-        self.torrent = self.season.torrent
-        self.season.start()
-        super().start()
+        self.season.start(self.weights)
+        self.file = self.season.file
+        super().start(self.weights)
 
     @cached_property
     def paths(self) -> tuple[Path, Path]:
