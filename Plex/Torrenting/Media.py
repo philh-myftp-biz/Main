@@ -73,7 +73,7 @@ class MediaItem:
         torrents: List[Torrent]
         match i:
             case 0: torrents = overrides.copy()
-            case 1: torrents = qbit.queue
+            case 1: torrents = List(qbit.queue)
             case 2: torrents = List(thePirateBay.search(*self.queries))
             case 3: return
 
