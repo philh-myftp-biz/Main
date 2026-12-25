@@ -126,6 +126,9 @@ class Movie(MediaItem):
             self.dir.child(f"{self.Title} ({self.Year}).{self.file.path.ext}")
         )
 
+    def __iter__(self):
+        yield self
+
 class Show(MediaItem):
 
     dir = Path('E:/Plex/Media/Shows/')

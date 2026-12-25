@@ -17,10 +17,10 @@ qbit.clear(rm_files=False)
 
 media = Path(f'E:/Plex/Media/').child
 
-for d in filter(None, chain(
+for d in chain(*filter(None, chain(
     map(Media.Movie, media("Movies").children),
     map(Media.Show,  media("Shows").children),
-)):
+))):
     try:
 
         if d.exists:
