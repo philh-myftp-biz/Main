@@ -1,7 +1,9 @@
 from philh_myftp_biz.terminal import Args, Log, ProgressBar
 from philh_myftp_biz.web.torrent import qBitTorrent as qbit
 from . import VM, driver, PIDstore, Media
-from .Scanner import Missing
+from philh_myftp_biz.text import contains
+from philh_myftp_biz.pc import Path
+from itertools import chain
 from time import sleep
 from os import getpid
 
@@ -13,17 +15,26 @@ qbit.clear(rm_files=False)
 
 # ===============================================================
 
-while len(queue) < Args['limit']:
-    
+media = Path(f'E:/Plex/Media/').child
+
+for d in filter(None, chain(
+    map(Media.Movie, media("Movies").children),
+    map(Media.Show,  media("Shows").children),
+)):
     try:
-        d = next(Missing)
+
         if d.exists:
             Log.VERB(f'File Exists: {d=}')
             continue
+
         d.start()
+
         if d.file:
             queue += [d]
             Log.INFO(f'Downloading File: {d=}')
+
+        if len(queue) > Args['limit']:
+            break
 
     except (StopIteration, ConnectionAbortedError):
         Log.WARN(exc_info=True)

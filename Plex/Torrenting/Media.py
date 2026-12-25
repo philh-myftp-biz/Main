@@ -2,9 +2,11 @@ from philh_myftp_biz.web.torrent import Torrent, TorrentFile, thePirateBay
 from philh_myftp_biz.web.torrent import qBitTorrent as qbit
 from philh_myftp_biz.web.torrent.models import EpisodeData
 from philh_myftp_biz.functools import cached_property
+from philh_myftp_biz.text import contains
+from philh_myftp_biz.terminal import Args
+from typing import Callable, Iterable
 from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
-from typing import Callable
 from functools import cache
 from sys import maxsize
 
@@ -42,6 +44,19 @@ class MediaItem:
     file: None|TorrentFile = None
 
     torrent: None|Torrent = None
+
+    Title = None
+    Year = None
+
+    def __bool__(self):
+        return contains.any(self.name, Args['filter']) \
+           and contains.all(self.name, list("()"))
+
+    def __init__(self, path: Path) -> None:
+        self.name = path.name
+        if self:
+            self.Title = path.name.split(' (')[0]
+            self.Year = int(path.name.split('(')[1].split(')')[0])
 
     @property
     def exists(self) -> bool:
@@ -88,17 +103,15 @@ class Movie(MediaItem):
 
     dir = Path('E:/Plex/Media/Movies/')
 
-    def __init__(self,
-        title: str,
-        year: int
-    ) -> None:
+    def __init__(self, path: Path):
+        super().__init__(path)
+        if not self: return
         
-        self.Title = title
-        self.Year = year
+        self.finish = path.delete
 
         self.queries = [
-            title,
-            f'{title} {year}'
+            self.Title,
+            f'{self.Title} {self.Year}'
         ]
 
         self.weights = Weights(
@@ -113,22 +126,18 @@ class Movie(MediaItem):
             self.dir.child(f"{self.Title} ({self.Year}).{self.file.path.ext}")
         )
 
-class Show:
+class Show(MediaItem):
 
     dir = Path('E:/Plex/Media/Shows/')
 
-    def __init__(self,
-        title: str,
-        year: int             
-    ) -> None:
+    def __init__(self, path: Path):
+        super().__init__(path)
+        if not self: return
 
-        self.Title = title
-        self.Year = year
-
-        self.dir = Show.dir.child(f"/{title} ({year})/")
+        self.dir = Show.dir.child(f"/{self.Title} ({self.Year})/")
         """../Media/Shows/{Title} ({Year})/"""
 
-        self.omdb = Omdb.show(title, year)
+        self.omdb = Omdb.show(self.Title, self.Year)
 
         try:
             self.seasons = [Season(self, *i) for i in self.omdb.Seasons.items()]
@@ -139,12 +148,9 @@ class Show:
     def exists(self) -> bool:
         return all(s.exists for s in self.seasons)
 
-    @cached_property
-    def episodes(self) -> tuple['Episode', ...]:
-        episodes = []
+    def __iter__(self) -> Iterable['Episode']:
         for s in self.seasons:
-            episodes += s.episodes
-        return tuple(episodes)
+            yield from s.episodes
 
 class Season(MediaItem):
 
@@ -190,7 +196,6 @@ class Episode(MediaItem):
         season: 'Season',
         episode: EpisodeData
     ) -> None:
-        super().__init__()
         
         self.show: Show = season.show
         self.season: Season = season
