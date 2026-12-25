@@ -80,6 +80,9 @@ class MediaItem:
         torrents.filter(self.weights)
         torrents.sort(lambda m: -m.seeders)
 
+        if self.torrent:
+            torrents.insert(0, self.torrent)
+
         for self.torrent in torrents:
 
             self.torrent.start(stop_files=True)
@@ -228,6 +231,7 @@ class Episode(MediaItem):
     def start(self) -> None:
         self.season.start(self.weights)
         self.file = self.season.file
+        self.torrent = self.season.torrent
         super().start(self.weights)
 
     @cached_property
