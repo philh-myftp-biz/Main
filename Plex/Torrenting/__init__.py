@@ -61,8 +61,7 @@ driver = Driver(
     eager = True
 )
 
-for pid in driver.Task.PIDs:
-    PIDstore += f'firefox-{pid}'
+PIDstore += f'firefox-{driver.pid}',
 
 thePirateBay.driver = driver
 
