@@ -33,13 +33,14 @@ Users/FTP/IIS/schema
 /Plex/Media/Shows/*/*
 
 !/Plex/Media/Shows/*/.plexmatch
+!/Plex/Media/Shows/*/.gitkeep
 !/Plex/Media/Shows/*/Season 00
 
 !/Plex/Media/purge.py
 
 !/Plex/Media/Movies/
 /Plex/Media/Movies/*
-!/Plex/Media/Movies/.gitkeep
+!/Plex/Media/Movies/*.gitignore
 
 # PMS Files
 /Plex/Plex Media Server/
