@@ -80,8 +80,6 @@ while len(queue) > 0:
 
                 Log.INFO(f'Copy Complete: {d=}')
 
-                d.finish()
-
                 pbar.step()
 
                 d.file.stop()

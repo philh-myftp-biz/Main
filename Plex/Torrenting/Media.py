@@ -35,9 +35,6 @@ class MediaItem:
     paths: tuple[Path, Path]
     """Get the source and destination paths of the file"""
 
-    finish: Callable[[], None] = lambda s: None
-    """tasks to run after the download is complete"""
-
     dir: Path
     """Parent Folder"""
 
@@ -106,8 +103,6 @@ class Movie(MediaItem):
         super().__init__(path)
         if not self: return
         
-        self.finish = path.delete
-
         self.queries = [
             self.Title,
             f'{self.Title} {self.Year}'
