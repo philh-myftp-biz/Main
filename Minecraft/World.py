@@ -76,7 +76,8 @@ class World:
 
         self.eula['eula'] = True
 
-        self.firewall_exception.set( self.props['server-port'] )
+        port = int(self.props['server-port'])
+        self.firewall_exception.set(port)
 
 #================================================================================================
 
