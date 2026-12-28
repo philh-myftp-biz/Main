@@ -2,11 +2,11 @@
 ' Create a new Shell Object
 Set Shell = WScript.CreateObject("WScript.Shell")
 
-Shell.CurrentDirectory = "E:\"
+' CD to the script directory
+Set fso = CreateObject("Scripting.FileSystemObject")
+Shell.CurrentDirectory = fso.GetParentFolderName(WScript.ScriptFullName)
 
-Dim CMD, arg
-
-CMD = "python -m Minecraft"
+CMD = "Run.bat"
 
 ' Build the arguments string
 For Each arg In WScript.Arguments
