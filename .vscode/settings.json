@@ -3,9 +3,8 @@
         "__temp__": true,
         "**/__pycache__": true,
         "$RECYCLE.BIN": true,
-        "AI/.venv": true,
+        "**/.venv": true,
         "AI/Ollama/.app": true,
-        "AI/StableDiffusion/.venv": true,
         "Minecraft/.java": true,
         "Minecraft/Worlds": true,
         "Plex/Media": true,
@@ -14,5 +13,33 @@
         "Users/philh/": true,
         "Website/Root/Apps/Goofy Stuff/**/files": true,
         "_recovery": true,
-    }
+    },
+    "python.analysis.usePerProjectEnvironments": true,
+    "python-envs.pythonProjects": [
+        {
+            "path": "AI",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "Minecraft",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "Plex/Torrenting",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "Website/Api",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "Website/Indexer",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }
