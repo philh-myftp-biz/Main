@@ -3,6 +3,7 @@ from philh_myftp_biz.web import FirewallException
 from philh_myftp_biz.terminal import Args
 from philh_myftp_biz.process import Start
 from philh_myftp_biz.pc import Path
+from .Files import files
 from . import this, PIDs
 
 _README = """
@@ -67,13 +68,9 @@ class World:
         return process
 
     def install(self) -> None:
-        from .Files import files
 
-        for name, url in files.items():
-            url.download(
-                path = self.path.child(name),
-                force = False
-            )
+        for file in files:
+            file.download(self.path)
 
         self.gitignore.save(_README)
 
