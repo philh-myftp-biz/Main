@@ -121,22 +121,11 @@ class IndexEntry(Path):
         
         elif self.seg() == 'index.html':
 
-            template = self.parent.sibling('__template__.html')
-        
-            if self.dir.child('Protect.ini').exists:
-                src = self
-
-            elif template.exists:
-                src = template
-
-            else:
-                src = root.child('index.html')
-
             try:
 
-                src.open().read()
+                self.open().read()
 
-                return str(src)
+                return str(self)
             
             except (UnicodeDecodeError, FileNotFoundError):
                 pass
