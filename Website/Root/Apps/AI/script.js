@@ -11,27 +11,27 @@ function share() {
     }
 }
 
+const Models = {
+    "smollm2": "Quick and lightweight",
+    "llava": "Vivid Descriptions",
+    "deepseek-llm": "Advanced Language",
+    "wizard-math": "Math and Logic",
+}
+
 function setmodel() {
-    const models = [
-        ["smollm2", "Quick and lightweight"],
-        ["llava", "Vivid Descriptions"],
-        ["deepseek-llm", "Advanced Language"],
-        ["wizard-math", "Math and Logic"]
-    ]
-    for (x = 0; x < models.length; x++) {
-        if (models[x][0] == model) {
-            modelIndex = x
-        }
-    }
+
+    const modelEntries = Object.entries(Models);
+    let modelIndex = modelEntries.findIndex(([k]) => k === window.model);
+
     var message =
         `Enter the number of the model to use
 
 Current Model: ${modelIndex+1} - ${model}\n`
-    for (x = 0; x < models.length; x++) {
-        message += `\n${x+1} - ${models[x][0]} - ${models[x][1]}`
+    for (const [i, [k, v]] of modelEntries.entries()) {
+        message += `\n${i + 1} - ${k} - ${v}`;
     }
     var Prompt = prompt(message)
-    var result = models[Number(Prompt) - 1]
+    var result = modelEntries[Number(Prompt) - 1]
     if (result == undefined && Prompt != null) {
         alert('Invaild Input')
         result = models[0]
