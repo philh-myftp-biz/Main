@@ -1,9 +1,14 @@
+import {e, API} from '/_/main.js';
+
+e['prompt'] = document.getElementById('prompt')
+e['response'] = document.getElementById('response')
+
 var jsonid = undefined
 var model = "smollm2"
 var Loaded = 0
 var LoadingDotCount = 0
 
-function share() {
+window.share = () => {
     if (jsonid == undefined) {
         alert('Enter a prompt first')
     } else {
@@ -18,7 +23,7 @@ const Models = {
     "wizard-math": "Math and Logic",
 }
 
-function setmodel() {
+window.setmodel = () => {
 
     const modelEntries = Object.entries(Models);
     let modelIndex = modelEntries.findIndex(([k]) => k === window.model);
@@ -40,17 +45,21 @@ Current Model: ${modelIndex+1} - ${model}\n`
     window.model = result[0]
 }
 
-function run() {
-    var prompt = document.getElementById('prompt').value
+window.run = () => {
+    var prompt = e.prompt.value
     if (prompt == "") { return alert('Prompt cannot be blank') }
     window.Loaded = 1
-    document.getElementById('prompt').value = ''
-    document.getElementById('prompt').setAttribute('placeholder', prompt)
-    callAPI(`/Utilities/AI Chat/prompt`, {'username':data.Cookie.get('username'), 'auth':data.Cookie.get('auth'), 'prompt':prompt, 'model':model, 'chat':1}).then(t => {
+    e.prompt.value = ''
+    e.prompt.setAttribute('placeholder', prompt)
+    API.auth(`/Apps/AI/prompt`, {
+        'prompt': e.prompt.value, 
+        'model': model, 
+        'chat': 1
+    }).then(t => {
         //window.Loaded = 2
         //window.response = t.response
         //window.jsonid = t.id
-        document.getElementById('response').innerHTML = JSON.stringify(t)
+        e.response.innerHTML = JSON.stringify(t)
     })
 }
 /*
