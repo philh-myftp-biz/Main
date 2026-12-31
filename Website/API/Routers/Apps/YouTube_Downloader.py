@@ -38,6 +38,8 @@ class DownloadItem:
             
         self.ytdl_args = {}
 
+        self.ytdl_args['extractor-args'] = "youtube:player_client=default"
+
         self.ytdl_args['ffmpeg_location'] = str(FFMPEG())
 
         self.ytdl_args['cookies'] = str(COOKIES())
