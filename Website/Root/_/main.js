@@ -283,3 +283,46 @@ export const OS = (() => {
 
 // =======================================================
 
+export class LoadingDots {
+
+    /**
+     * @param {HTMLElement} [target]
+     * @param {InsertPosition} [pos]
+     */
+    constructor(target, pos) {
+        /** @type {HTMLElement} */
+        this.target = target;
+
+        /** @type {InsertPosition} */
+        this.pos = pos;
+    }
+
+    /** @returns {HTMLElement | null} */
+    el() {
+        return this.target.querySelector('.loading-dots');
+    }
+
+    /** @returns {void} */
+    insert() {
+        this.target.insertAdjacentHTML(
+            this.pos,
+            `<div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>`
+        );
+    }
+
+    /** @returns {void} */
+    remove() {
+        this.el()?.remove();
+    }
+
+}
+
+// =======================================================
+

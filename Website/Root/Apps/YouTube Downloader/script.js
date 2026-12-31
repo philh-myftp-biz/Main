@@ -1,4 +1,4 @@
-import {e, API} from '/_/main.js';
+import {e, API, LoadingDots} from '/_/main.js';
 
 e['format'] = document.getElementsByName('format')[0]
 e['url']    = document.getElementsByName('url')[0]
@@ -7,6 +7,8 @@ e['form']   = document.getElementById('form')
 
 // Regex to extract id from youtube url
 let YT_ID_re = /(?:youtube(?:-nocookie)?\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+
+const dots = new LoadingDots(document.body, 'beforeend');
 
 window.download = (event) => {
 
@@ -29,25 +31,13 @@ window.download = (event) => {
 		e.form.remove()
 
 		// Insert loading dots
-		document.body.insertAdjacentHTML('beforeend', `
-			<div class="loader">
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-			</div>
-		`)
-
-		// Get 'loader' element
-		e['loader'] = document.getElementsByClassName('loader')[0]
+		dots.insert()
 
 		// Call API
 		API.call(`/Apps/YouTube Downloader/${format}`, {'id':id}).then(t => {
 
 			// Remove 'loading' element
-			e.loader.remove()
+			dots.remove()
 
 			// Update the back button
 			e.back.textContent = 'Back'
