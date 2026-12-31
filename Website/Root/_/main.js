@@ -286,10 +286,14 @@ export const OS = (() => {
 export class LoadingDots {
 
     /**
+     * @param {string} [msg]
      * @param {HTMLElement} [target]
      * @param {InsertPosition} [pos]
      */
-    constructor(target, pos) {
+    constructor(msg, target, pos) {
+        /** @type {string} */
+        this.msg = msg;
+
         /** @type {HTMLElement} */
         this.target = target;
 
@@ -307,6 +311,7 @@ export class LoadingDots {
         this.target.insertAdjacentHTML(
             this.pos,
             `<div class="loading-dots">
+                <p>${this.msg}</p>
                 <span></span>
                 <span></span>
                 <span></span>

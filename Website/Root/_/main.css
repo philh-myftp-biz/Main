@@ -219,4 +219,21 @@ input.hide {
     animation-delay: 0.6s;
 }
 
+.loading-dots > p {
+    flex-basis: 100%;
+    max-width: max-content;
+    margin: 0 auto 18px auto;
+    padding: 8px 18px;
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    box-shadow: 0 3px 0 black;
+}
+
 /*========================================================================================*/

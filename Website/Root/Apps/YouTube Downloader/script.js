@@ -8,7 +8,7 @@ e['form']   = document.getElementById('form')
 // Regex to extract id from youtube url
 let YT_ID_re = /(?:youtube(?:-nocookie)?\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
 
-const dots = new LoadingDots(document.body, 'beforeend');
+const dots = new LoadingDots("Downloading", document.body, 'beforeend');
 
 window.download = (event) => {
 
