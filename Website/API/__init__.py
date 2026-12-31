@@ -5,7 +5,6 @@ from philh_myftp_biz.modules import Module
 from philh_myftp_biz.text import random
 from philh_myftp_biz.json import List
 from philh_myftp_biz.pc import Path
-from philh_myftp_biz.db import Ring
 from typing import Annotated
 from aiofiles import open
 
@@ -15,8 +14,6 @@ this = Module('E:/Website')
 Users = Module('E:/Users')
 
 root = this.child('Root')
-
-tokenRing = Ring('AuthTokens')
 
 PIDstore: List[int] = List(JSON(this.child('/API/__pycache__/PID.json')))
 
@@ -54,14 +51,14 @@ type UserParam = Annotated[User, Depends(_get_user)]
 
 # ================================================================================================================
 
+_ACTIVE_TOKENS: dict[str, str] = {}
+
 class User:
 
     def __init__(self, username:str):
         
         self.username = username
         self.Dir = Path(f'E:/Users/philh/{username}/__AppData__/')
-
-        self.__token = tokenRing.Key(username)
 
     def checkPass(self, password:str):
         return Users.run(
@@ -91,12 +88,14 @@ class User:
             '-Username', self.username
         ).output('json') # pyright: ignore[reportReturnType]
 
-    def checkAuth(self, token:str):
-        return (self.__token.read() == token)
+    def checkAuth(self, token:str) -> bool:
+        if self.username in _ACTIVE_TOKENS:
+            return _ACTIVE_TOKENS[self.username] == token
+        return False
 
     def resetAuth(self) -> str:
         token = random(10)
-        self.__token.save(token)
+        _ACTIVE_TOKENS[self.username] = token
         return token
 
 # ================================================================================================================
