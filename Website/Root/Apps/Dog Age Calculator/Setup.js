@@ -1,3 +1,4 @@
+import {e} from '/_/main.js';
 
 e['content'] = document.getElementById('content')
 

@@ -44,7 +44,8 @@
 
     <script src="/_/main.js"></script>
 
-    <script>
+    <script type="module">
+        import {e, API, cookies} from '/_/main.js';
 
         e['form'] = document.forms[0];
         e['username'] = document.getElementsByName('username')[0];

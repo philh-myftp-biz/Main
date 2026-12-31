@@ -1,7 +1,8 @@
+import {e} from '/_/main.js';
 
 const pages = []
 
-let page = null
+window.page = null
 
 e['last'] = document.getElementById('last')
 e['next'] = document.getElementById('next')
@@ -11,7 +12,7 @@ e['pageNum'] = document.getElementById('pageNum')
 
 fetch('index.json').then(r => r.json()).then(items => {
 
-    for (x in items) {
+    for (let x in items) {
         
         let i = items[x]
 
@@ -27,7 +28,7 @@ fetch('index.json').then(r => r.json()).then(items => {
 
 })
 
-function setPage(x) {
+window.setPage = (x) => {
 
     page = x
 

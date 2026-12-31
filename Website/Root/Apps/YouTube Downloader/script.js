@@ -1,3 +1,4 @@
+import {e, API} from '/_/main.js';
 
 e['format'] = document.getElementsByName('format')[0]
 e['url']    = document.getElementsByName('url')[0]
@@ -7,7 +8,7 @@ e['form']   = document.getElementById('form')
 // Regex to extract id from youtube url
 let YT_ID_re = /(?:youtube(?:-nocookie)?\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
 
-function download(event) {
+window.download = (event) => {
 
 	// prevent page from changing after javascript finishes
 	event.preventDefault()

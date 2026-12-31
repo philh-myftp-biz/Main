@@ -1,3 +1,4 @@
+import {e} from '/_/main.js';
 
 // get option element
 e['options'] = document.getElementById('options')
@@ -5,7 +6,7 @@ e['options'] = document.getElementById('options')
 // Fetch 'index.json'
 fetch('index.json').then(r => r.json()).then(t => {
 
-	for (x in t) {
+	for (let x in t) {
 		
 		// Set 'i' to current item
 		var i = t[x]
@@ -30,3 +31,4 @@ if (window.location.pathname == '/') {
 	e.back.setAttribute('href', '/_/Search')
 	e.back.textContent = 'Search'
 }
+

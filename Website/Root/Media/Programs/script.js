@@ -1,3 +1,5 @@
+import {e, API, OS} from '/_/main.js';
+
 // get option element
 e['options'] = document.getElementById('options')
 

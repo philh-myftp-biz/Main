@@ -1,3 +1,5 @@
+import {ImageResult, postSearch} from '/_/Search/search.js';
+import {e, API} from '/_/main.js';
 
 postSearch(async (term) => {
 
@@ -14,10 +16,10 @@ postSearch(async (term) => {
             i.Year = i.Year.substring(0,4)
 
             results.push(new ImageResult(
-                img = i.Poster,
-                callback = () => getItem(i.Type, i.Title, i.Year),
-                hover = `${i.Title} (${i.Year})`,
-                ig_err = true
+                /*img=*/ i.Poster,
+                /*callback=*/ () => getItem(i.Type, i.Title, i.Year),
+                /*hover=*/ `${i.Title} (${i.Year})`,
+                /*ig_err=*/ true
             ))
             
         }
@@ -57,9 +59,9 @@ function getItem(Type, Title, Year) {
     // Call the API
     let call = API.call(
 
-        url = '/Server/Plex/download',
+        /*url=*/ '/Server/Plex/download',
 
-        params = {
+        /*params=*/  {
             'Type': Type,
             'Title': Title,
             'Year': Year

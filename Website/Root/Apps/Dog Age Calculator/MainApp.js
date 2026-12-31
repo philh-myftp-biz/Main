@@ -1,3 +1,4 @@
+import {e, parameters} from '/_/main.js';
 
 // =====================================================================
 // ELEMENTS:
@@ -14,9 +15,9 @@
     let [y, m, d] = parameters.dob.split('-')
 
     const DOB = new Date(
-        year = y,
-        month = m-1,
-        day = d
+        /*year=*/ y,
+        /*month=*/ m-1,
+        /*day=*/ d
     )
 
     const now = new Date()
@@ -44,11 +45,11 @@ ${bday.toDateString().split(' ').slice(1, 4).join(' ')}`
 
     setValues(
         
-        el = e.human,
+        /*el=*/ e.human,
 
-        age = new Date(now.getTime() - DOB.getTime()),
+        /*age=*/ new Date(now.getTime() - DOB.getTime()),
 
-        bday = nbday
+        /*bday=*/ nbday
 
     )
 
@@ -57,7 +58,8 @@ ${bday.toDateString().split(' ').slice(1, 4).join(' ')}`
 
     // https://www.nbcnews.com/health/health-news/how-old-your-dog-new-equation-shows-how-calculate-its-n1233459#:~:text=the%20equation,.
 
-    let
+    let hYears, dYears, now_nbday
+
     hYears = (now.getTime() - DOB.getTime()) / YearMS;
     dYears = (16 * Math.log(hYears)) + 31
 
@@ -75,11 +77,11 @@ ${bday.toDateString().split(' ').slice(1, 4).join(' ')}`
 
     setValues(
 
-        el = e.dog,
+        /*el=*/ e.dog,
 
-        age = new Date(dYears * YearMS),
+        /*age=*/ new Date(dYears * YearMS),
 
-        bday = nbday
+        /*bday=*/ nbday
 
     )
 

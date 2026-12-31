@@ -15,7 +15,7 @@
 		<a
 			class = "back"
 			id = "back"
-			onclick = "href = `../Login?dest=${parameters.dest}`"
+			onclick = "href = `../Login?dest=${dest}`"
 		>Log In</a>
 
 		<a class="title" id="title">{Title}</a>
@@ -48,17 +48,15 @@
 
 	</body>
 
-	<script type="text/javascript" src="/_/main.js"></script>
-
-	<script type="text/javascript" src="/_/Account/script.js"></script>
-
-    <script>
+    <script type="module">
+        import {APIwrapper} from '../script.js';
+        import {e} from '/_/main.js';
 
         e['newpassword'] = document.getElementById('newpassword');
 
         let wrap = new APIwrapper('change');
 
-        run = () => wrap.run({
+        window.run = () => wrap.run({
             'newpassword': e.newpassword.value
         })
         

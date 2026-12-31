@@ -41,22 +41,19 @@
 
 		<a
 			class = "smalloption"
-			onclick = "href = `../Create?dest=${parameters.dest}`"
+			onclick = "href = `../Create?dest=${dest}`"
 		>Create Account</button>
 
 		<a
 			class = "smalloption"
-			onclick = "href = `../Change?dest=${parameters.dest}`"
+			onclick = "href = `../Change?dest=${dest}`"
 		>Change Password</button>
 
 	</body>
 
-	<script type="text/javascript" src="/_/main.js"></script>
-
-	<script type="text/javascript" src="/_/Account/script.js"></script>
-
-    <script>
-        let wrap = new APIwrapper('check');
+    <script type="module">
+        import {APIwrapper} from '../script.js';
+        window.wrap = new APIwrapper('check');
     </script>
 
 </html>

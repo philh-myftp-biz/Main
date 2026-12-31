@@ -1,3 +1,5 @@
+import {e} from '/_/main.js';
+
 /**
  * @callback SearchCallback
  * @param {string} term
@@ -50,7 +52,7 @@ class Result {
 
 }
 
-class TextResult extends Result {
+export class TextResult extends Result {
 
     /**
      * @param {string} title 
@@ -76,7 +78,7 @@ class TextResult extends Result {
 
 }
 
-class ImageResult extends Result {
+export class ImageResult extends Result {
 
     /**
      * @param {string} img Image URL
@@ -119,7 +121,7 @@ class ImageResult extends Result {
 /**
  * @param {SearchCallback} callback 
  */
-function postSearch(callback) {
+export function postSearch(callback) {
 
     const results = {};
 

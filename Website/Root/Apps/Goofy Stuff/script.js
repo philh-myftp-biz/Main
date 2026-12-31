@@ -1,3 +1,4 @@
+import {e} from '/_/main.js';
 
 // get option element
 e['content'] = document.getElementById('content')
@@ -32,7 +33,7 @@ fetch('type.ini').then(r => r.text()).then(t => {
             window.lines = []
 
             // Iter through items
-			for (x in items) {
+			for (let x in items) {
 				
 				// Set 'i' to current item
 				var i = items[x]
@@ -56,7 +57,7 @@ fetch('type.ini').then(r => r.text()).then(t => {
 
 })
 
-function run() {
+window.run = () => {
 
     // If all lines have been shown
     if (lines.length == 0) {

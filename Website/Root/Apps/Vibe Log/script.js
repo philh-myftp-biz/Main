@@ -1,3 +1,4 @@
+import {e} from '/_/main.js';
 
 // get option element
 e['content'] = document.getElementById('content2')

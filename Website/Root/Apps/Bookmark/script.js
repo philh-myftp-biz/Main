@@ -1,7 +1,8 @@
-
+import {authorize, API} from '/_/main.js';
+ 
 authorize()
 
-data = {
+window.data = {
 
     'read': (e) => {
 

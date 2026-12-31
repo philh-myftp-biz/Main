@@ -1,14 +1,15 @@
+import {e, parameters, API, ParentPathname} from '/_/main.js';
 
 e['username'] = document.getElementById('username')
 e['password'] = document.getElementById('password')
 
 // Destination URL
-let dest = parameters['dest']
+window.dest = parameters['dest']
 
 // Back URL
-let back = ParentPathname(dest)
+window.back = ParentPathname(dest)
 
-const APIwrapper = class {
+export class APIwrapper {
 
     constructor(url) {
         this.url = `/login/${url}/`

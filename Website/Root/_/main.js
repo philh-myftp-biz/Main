@@ -22,32 +22,32 @@
  * Current domain name ('philh.myftp.biz', 'localhost', ...)
  * @type {string} 
  */
-const domain = window.location.href.split('://')[1].split('/')[0];
+export const domain = window.location.href.split('://')[1].split('/')[0];
 
 /** 
  * Get protocol ('http', 'https')
  * @type {string} 
  */
-const protocol = window.location.href.split('://')[0];
+export const protocol = window.location.href.split('://')[0];
 
 /** 
  * Get path ('/Apps', ...)
  * @type {string} 
  */
-const path = decodeURI(window.location.pathname);
+export const path = decodeURI(window.location.pathname);
 
 /** 
  * Completely decoded URL string
  * @type {string} 
  */
-const href = decodeURIComponent(window.location.href);
+export const href = decodeURIComponent(window.location.href);
 
 /**
  * Extracted parent directory pathname.
  * @param {string} [p=path] - The target path string to extract the parent from.
  * @returns {string} The parent directory pathname ending with a trailing slash.
  */
-function ParentPathname(p = path) {		
+export function ParentPathname(p = path) {		
     let path_segs = p.split('/');
 
     if (p.endsWith('/')) {
@@ -64,7 +64,7 @@ function ParentPathname(p = path) {
  * Cached DOM elements wrapper
  * @type {Record<string, HTMLElement | null>} 
  */
-const e = {
+export const e = {
     'back': document.getElementById('back'),
     'title': document.getElementById('title')
 };
@@ -88,7 +88,7 @@ if (!path.startsWith('/_/')) {
 /**
  * Core API utility interface
  */
-const API = {
+export const API = {
 
     /** @type {string} */
     'url': `${protocol}://${domain}:8000`,
@@ -161,7 +161,7 @@ const API = {
  * Parsed parameters mapped dynamically out of active browser contexts.
  * @type {URLParameters} 
  */
-const parameters = {};
+export const parameters = {};
 
 // Check if any params are in the url
 if (window.location.href.includes('?')) {
@@ -202,7 +202,7 @@ if (window.location.href.includes('?')) {
  * Parsed cookie collection storage element.
  * @type {BrowserCookies} 
  */
-const cookies = {};
+export const cookies = {};
 
 // Get unformatted cookies list
 var rcookies = document.cookie.split('; ');
@@ -236,7 +236,7 @@ for (let x in rcookies) {
  * Validates the user's active session permissions against the verification server.
  * @returns {void}
  */
-function authorize() {
+export function authorize() {
 
     // Contact server with authentication details and read response
     API.auth('/login/auth').then(t => {
@@ -263,7 +263,7 @@ function authorize() {
  * Auto-evaluated operating system identity.
  * @type {'MacOS' | 'Windows' | 'Linux' | undefined} 
  */
-const OS = (() => {
+export const OS = (() => {
   
     /** @type {string} */
     let platform = (
