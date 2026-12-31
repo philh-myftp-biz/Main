@@ -1,4 +1,3 @@
-from philh_myftp_biz.modules import Service
 from philh_myftp_biz.pc import Path
 from fastapi import APIRouter
 from typing import Literal
@@ -9,8 +8,6 @@ router = APIRouter(
 )
 
 #===========================
-
-Torrenting = Service('E:/Plex/Torrenting/')
 
 movies = Path('E:/Plex/Media/Movies/')
 shows = Path('E:/Plex/Media/Shows/')
@@ -51,10 +48,6 @@ async def read_item(
         else:
             todo.open('w').close()
             mess = 'Movie has been added to the download queue'
-
-    if Torrenting.enabled and not Torrenting.running:
-        Torrenting.args = ['--filter', name]
-        Torrenting.start()
 
     return mess
 
