@@ -1,8 +1,9 @@
+from fastapi_http_exceptions import UnauthorizedException
+from fastapi import UploadFile, Form, Depends
 from philh_myftp_biz.file import JSON, temp
 from philh_myftp_biz.modules import Module
 from philh_myftp_biz.text import random
 from philh_myftp_biz.json import List
-from fastapi import UploadFile, Form
 from philh_myftp_biz.pc import Path
 from philh_myftp_biz.db import Ring
 from typing import Annotated
@@ -40,6 +41,16 @@ async def receiveFile(
         await f.write(contents)
 
     return dst
+
+# ================================================================================================================
+
+def _get_user(username: str, token: str) -> 'User':
+    user = User(username)
+    if not user.checkAuth(token):
+        raise UnauthorizedException()
+    return user
+
+type UserParam = Annotated[User, Depends(_get_user)]
 
 # ================================================================================================================
 

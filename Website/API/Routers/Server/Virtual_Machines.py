@@ -1,8 +1,8 @@
 from philh_myftp_biz.modules import Module
 from fastapi.responses import FileResponse
 from philh_myftp_biz.file import temp
+from ... import User, UserParam
 from fastapi import APIRouter
-from ... import User
 
 # Declare FastAPI router
 router = APIRouter(
@@ -73,74 +73,52 @@ enablerdsaadauth:i:0
 
 @router.get('/connectRDP')
 async def _(
-    username: str,
-    token: str
-) -> FileResponse: # pyright: ignore[reportReturnType]
-    
-    user = User(username)
+    user: UserParam,
+) -> FileResponse:
 
-    if user.checkAuth(token):
+    code = templ.format(
+        id = VM.cap('ID', f'User-{user.username}')
+    )
 
-        code = templ.format(
-            id = VM.cap('ID', f'User-{username}')
-        )
+    file = temp(
+        name = 'connect',
+        ext = 'rdp'
+    )
 
-        file = temp(
-            name = 'connect',
-            ext = 'rdp'
-        )
+    with file.open('w') as f:
+        f.write(code)
 
-        with file.open('w') as f:
-            f.write(code)
-
-        return FileResponse(
-            path = str(file),
-            filename = f'{username}.rdp',
-            media_type = 'application/octet-stream'
-        )
+    return FileResponse(
+        path = str(file),
+        filename = f'{user.username}.rdp',
+        media_type = 'application/octet-stream'
+    )
 
 @router.get('/start')
 async def _(
-    username: str,
-    token: str
+    user: UserParam,
 ) -> None:
-    
-    user = User(username)
-
-    if user.checkAuth(token):
-
-        VM.run(
-            'start', 
-            f'User-{username}'
-        )
+    VM.run(
+        'start', 
+        f'User-{user.username}'
+    )
 
 @router.get('/stop')
 async def _(
-    username: str,
-    token: str
+    user: UserParam,
 ) -> None:
-    
-    user = User(username)
-
-    if user.checkAuth(token):
-    
-        VM.run(
-            'stop', 
-            f'User-{username}'
-        )
+    VM.run(
+        'stop', 
+        f'User-{user.username}'
+    )
 
 @router.get('/status')
 async def read_item(
-    username: str,
-    token: str
-) -> None | bool:
-    
-    user = User(username)
+    user: UserParam,
+) -> bool:
+    # Get the power status of the virtual machine
+    return VM.cap(
+        'status', 
+        f'User-{user.username}'
+    )
 
-    if user.checkAuth(token):
-    
-        # Get the power status of the virtual machine
-        return VM.cap(
-            'status', 
-            f'User-{username}'
-        ) # pyright: ignore[reportReturnType]
