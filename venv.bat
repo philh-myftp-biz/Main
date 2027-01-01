@@ -17,9 +17,11 @@ exit /b 0
 
 :activate
     call ".venv\Scripts\activate.bat"
+    set "GIT_LFS_SKIP_SMUDGE=1"
     exit /b 0
 
 :deactivate
     call ".venv\Scripts\deactivate.bat"
+    set "GIT_LFS_SKIP_SMUDGE="
     exit /b 0
 
