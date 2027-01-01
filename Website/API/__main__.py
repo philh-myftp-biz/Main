@@ -31,19 +31,14 @@ for file in this.child('/API/Routers/').descendants:
         imp = imp.replace('/', '.')
         imp = '.' + imp
 
-        try:
+        module = import_module(
+            name = imp, 
+            package = __package__
+        )
 
-            module = import_module(
-                name = imp, 
-                package = __package__
-            )
-
+        if hasattr(module, 'router'):
             app.include_router(module.router)
-
             Log.VERB(f'Installed Router: {imp}')
-
-        except AttributeError:
-            pass
 
 #=======================================================================
 
