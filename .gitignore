@@ -13,9 +13,6 @@ System Volume Information
 **/sync.ffs_lock
 **/sync.ffs_db
 
-/build
-/Main.egg-info
-
 #==============================================================
 # Users
 
