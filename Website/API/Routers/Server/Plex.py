@@ -1,5 +1,4 @@
 from philh_myftp_biz.pc import Path
-from Torrenting.Media import Show
 from fastapi import APIRouter
 from typing import Literal
 
@@ -30,11 +29,7 @@ async def read_item(
         dir = shows.child(f'/{name}/')
 
         if dir.exists:
-            s = Show(Title, Year)
-            p = sum(1 for e in s.episodes if e.exists) / len(s.episodes)
-
-            mess = f'Show is {p:.1%} downloaded'
-
+            mess = 'Show already exists'
         else:
             dir.mkdir()
             mess = 'Show has been added to the download queue'

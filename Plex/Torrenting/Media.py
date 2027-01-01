@@ -8,14 +8,10 @@ from philh_myftp_biz.terminal import Args
 from philh_myftp_biz.json import List
 from philh_myftp_biz.web import Omdb
 from philh_myftp_biz.pc import Path
+from .weights import Weights
 from funcy import collecting
 from functools import cache
 from sys import maxsize
-
-try:
-    from .weights import Weights
-except ImportError:
-    Weights = object()
 
 #================================================
 
