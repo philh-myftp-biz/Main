@@ -1,9 +1,8 @@
 from philh_myftp_biz.terminal import Args, Log, ProgressBar
 from philh_myftp_biz.web.torrent import qBitTorrent as qbit
 from . import VM, driver, PIDstore, Media
-from philh_myftp_biz.text import contains
 from philh_myftp_biz.pc import Path
-from itertools import chain
+from random import shuffle
 from time import sleep
 from os import getpid
 
@@ -17,10 +16,12 @@ qbit.clear(rm_files=False)
 
 media = Path(f'E:/Plex/Media/').child
 
-for d in chain(*filter(None, chain(
-    map(Media.Movie, media("Movies").children),
-    map(Media.Show,  media("Shows").children),
-))):
+items: list[Media.MediaItem] = []
+items += map(Media.Movie, media("Movies").children)
+items += map(Media.Show,  media("Shows").children)
+shuffle(items)
+
+for d in filter(None, items):
     try:
 
         if d.exists:
