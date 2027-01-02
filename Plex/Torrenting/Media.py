@@ -132,7 +132,7 @@ class Show(MediaItem):
         """../Media/Shows/{Title} ({Year})/"""
 
     @cached_property
-    @fallback((IndexError), [])
+    @fallback((IndexError, ConnectionAbortedError), [])
     @collecting
     def seasons(self) -> Generator['Season', None, None]:
         for k, v in Omdb.show(self.Title, self.Year).Seasons.items():
