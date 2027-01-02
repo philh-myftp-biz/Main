@@ -1,4 +1,5 @@
 from philh_myftp_biz.modules import Module
+from json.decoder import JSONDecodeError
 from philh_myftp_biz.file import TXT
 from philh_myftp_biz.pc import Path
 from os import getpid
@@ -25,7 +26,13 @@ class IndexRegistry:
         path: Path
     ) -> None:
         self.file = path.child('index.json')
+        
+        try:
+            self.file.JSON.read()
+        except JSONDecodeError:
+            self.file.TXT.save("[]")
         self.list = self.file.JSON.List
+        
         self.path = path
 
 class IndexEntry(Path):
